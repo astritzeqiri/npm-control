@@ -1,0 +1,50 @@
+{
+	"name": "Nginx Proxy Manager Control",
+	"version": "0.3.1",
+	"slug": "npm_control_js",
+	"description": "List & toggle Nginx Proxy Manager proxy hosts from Home Assistant (Node/Express).",
+	"arch": ["aarch64", "amd64"],
+	"startup": "services",
+	"ingress": true,
+	"ingress_port": 8080,
+	"panel_icon": "mdi:arrow-decision",
+	"init": true,
+	"options": {
+		"main_domain": "example.com",
+		"npm_base_url": "http://npm.local:81",
+		"verify_ssl": true,
+		"auth": {
+			"mode": "password",
+			"identity": "",
+			"secret": "",
+			"token": ""
+		},
+		"mqtt": {
+			"enabled": false,
+			"url": "mqtt://mqtt.local:1883",
+			"username": "",
+			"password": "",
+			"discovery_prefix": "homeassistant",
+			"base_topic": "npm_control"
+		}
+	},
+	"schema": {
+		"main_domain": "str",
+		"npm_base_url": "str",
+		"verify_ssl": "bool",
+		"auth": {
+			"mode": "list(token|password)",
+			"identity": "str?",
+			"secret": "password?",
+			"token": "password?"
+		},
+		"mqtt": {
+			"enabled": "bool",
+			"url": "str",
+			"username": "str?",
+			"password": "password?",
+			"discovery_prefix": "str",
+			"base_topic": "str"
+		}
+	}
+}
